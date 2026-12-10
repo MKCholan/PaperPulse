@@ -1,12 +1,35 @@
-# React + Vite
+# PaperPulse (Sales Dashboard)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React and Supabase web application for managing sales deals, user roles, and authenticated dashboard access.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Authentication & Route Protection:** Sign up, sign in, and sign out flows backed by Supabase Auth, paired with protected routes and session state via React Context (`AuthContext`).
+- **Role-Based Display:** Identifies the active user from `users` / profile data and maps account types (`rep` → `Sales Rep`, `admin` → `Admin`) in the header.
+- **Sales Deal Management:** Create and view sales deals linked to user profiles (`user_id`), with Row Level Security (RLS) and database triggers enforcing data integrity.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Frontend:** React, React Router, Vite
+- **Backend & Auth:** Supabase (Auth, Postgres, Row Level Security)
+- **Linting:** ESLint
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── Form.jsx
+│   ├── Header.jsx
+│   ├── ProtectedRoute.jsx
+│   ├── Signin.jsx
+│   └── Signup.jsx
+├── context/
+│   └── AuthContext.jsx
+├── routes/
+│   ├── Dashboard.jsx
+│   └── RootRedirect.jsx
+├── index.css
+├── main.jsx
+├── router.jsx
+└── supabase-client.js
